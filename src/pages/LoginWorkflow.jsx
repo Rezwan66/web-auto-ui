@@ -1,69 +1,113 @@
 import toast from 'react-hot-toast';
-import { runVisualAutomation } from '../api';
 
 const LoginWorkflow = () => {
-  // const handleVisualAutomation = async () => {
-  //   const url = 'http://localhost:5173/form';
-  //   const actions = [
-  //     { type: 'fill', selector: 'input[name=title]', value: 'Test Title' },
-  //     {
-  //       type: 'fill',
-  //       selector: 'textarea[name=details]',
-  //       value: 'Test Details',
-  //     },
-  //     { type: 'click', selector: '#postStoryButton' },
-  //   ];
-  //   try {
-  //     await runVisualAutomation(url, actions);
-  //     // alert('Visual automation started—check your browser!');
-  //     toast.success('Visual automation started—check your browser!');
-  //   } catch {
-  //     // alert('Failed to start visual automation.');
-  //     toast.error('Failed to start visual automation.');
-  //   }
-  // };
+  const handleLogin = e => {
+    e.preventDefault();
+    const email = e.target.email.value.trim();
+    if (!email) {
+      toast.error('Please enter an email address.');
+      return;
+    }
+    toast.success(`Demo mode: signed in as ${email}`);
+    e.target.reset();
+  };
+
   return (
-    <>
-      <div>
-        <h2> HELLO I Am LoginWorkflow </h2>
-        <div className="hero bg-base-200 min-h-screen">
-          <div className="hero-content flex-col lg:flex-row-reverse">
-            <div className="text-center lg:text-left">
-              <h1 className="text-5xl font-bold">Login now!</h1>
-              <p className="py-6">
-                Provident cupiditate voluptatem et in. Quaerat fugiat ut
-                assumenda excepturi exercitationem quasi. In deleniti eaque aut
-                repudiandae et a id nisi.
-              </p>
-              <button
-                className="btn btn-accent"
-                // onClick={handleVisualAutomation}
-              >
-                Automate
-              </button>
-            </div>
-            <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-              <div className="card-body">
-                <fieldset className="fieldset">
-                  <label className="label">Email</label>
-                  <input type="email" className="input" placeholder="Email" />
-                  <label className="label">Password</label>
-                  <input
-                    type="password"
-                    className="input"
-                    placeholder="Password"
-                  />
-                  <div>
-                    <a className="link link-hover">Forgot password?</a>
-                  </div>
-                  <button className="btn btn-neutral mt-4">Login</button>
-                </fieldset>
-              </div>
+    <section className="py-10 sm:py-16">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        {/* Left: Context */}
+        <div className="space-y-5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-400/10 px-3 py-1 text-xs font-medium text-red-300">
+            Authentication Workflow
+          </span>
+
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            Sign In
+          </h1>
+
+          <p className="text-base text-stone-300 leading-relaxed max-w-lg">
+            A clean authentication target for testing credential entry and
+            submission workflows with LLM-generated Selenium scripts.
+          </p>
+
+          <div
+            data-ignore-metadata="true"
+            className="surface-card rounded-2xl p-4 space-y-2 max-w-md"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-red-400">
+              Exposed DOM Selectors
+            </p>
+            <div className="flex flex-wrap gap-2 font-mono text-xs text-stone-300">
+              <span className="rounded-md bg-stone-900 border border-red-400/20 px-2 py-1">
+                #loginEmail
+              </span>
+              <span className="rounded-md bg-stone-900 border border-red-400/20 px-2 py-1">
+                #loginPassword
+              </span>
+              <span className="rounded-md bg-stone-900 border border-red-400/20 px-2 py-1">
+                #loginSubmitButton
+              </span>
             </div>
           </div>
         </div>
+
+        {/* Right: Login Card */}
+        <div className="surface-card rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/40 w-full max-w-md lg:ml-auto">
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label
+                htmlFor="loginEmail"
+                className="block text-sm font-medium text-stone-200 mb-1.5"
+              >
+                Email
+              </label>
+              <input
+                id="loginEmail"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                className="w-full rounded-xl border border-red-400/20 bg-[#0d0a0b] px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-red-400 focus:outline-none focus:ring-1 focus:ring-red-400 transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="loginPassword"
+                className="block text-sm font-medium text-stone-200 mb-1.5"
+              >
+                Password
+              </label>
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                className="w-full rounded-xl border border-red-400/20 bg-[#0d0a0b] px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-red-400 focus:outline-none focus:ring-1 focus:ring-red-400 transition-colors"
+              />
+            </div>
+
+            <div className="flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => toast('Demo mode: password reset is disabled.')}
+                className="text-xs font-medium text-red-400 hover:text-red-300 cursor-pointer transition-colors"
+              >
+                Forgot password?
+              </button>
+            </div>
+
+            <button
+              id="loginSubmitButton"
+              type="submit"
+              className="w-full rounded-xl bg-red-400 hover:bg-red-300 px-5 py-3 text-sm font-semibold text-stone-950 shadow-lg shadow-red-400/15 transition-colors cursor-pointer"
+            >
+              Login
+            </button>
+          </form>
+        </div>
       </div>
-    </>
+    </section>
   );
 };
+
 export default LoginWorkflow;
