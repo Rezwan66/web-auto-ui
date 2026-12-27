@@ -3,7 +3,6 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Link,
   useLocation,
 } from 'react-router-dom';
 import Home from './pages/Home';
@@ -13,33 +12,31 @@ import ShoppingCheckout from './pages/ShoppingCheckout';
 import ResponsiveValidation from './pages/ResponsiveValidation';
 import EdgeCaseTesting from './pages/EdgeCaseTesting';
 import NavBar from './components/NavBar';
+import Footer from './components/Footer';
 import InstructionForm from './components/InstructionForm';
-import { fillAndSubmitForm } from './utils/TestJSAutomation';
 import OurProducts from './pages/OurProducts';
 import AdditionalProductsPage from './pages/AdditionalProductsPage';
-// Create a layout component that uses the router context
+
 function AppLayout() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
   return (
-    <>
-      <nav>
-        <NavBar />
-      </nav>
-      <div
+    <div className="min-h-screen flex flex-col">
+      <NavBar />
+
+      <main
         className={
-          isHomePage ? 'min-h-screen' : 'container mx-auto min-h-screen'
+          isHomePage
+            ? 'flex-1 w-full'
+            : 'flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'
         }
-        style={{ padding: isHomePage ? 0 : '1rem' }}
       >
-        <InstructionForm />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<LoginWorkflow />} />
           <Route path="/form" element={<FormFilling />} />
           <Route path="/products" element={<OurProducts />} />
-          {/* <Route path="/cart" element={<ShoppingCheckout />} /> */}
           <Route path="/checkout" element={<ShoppingCheckout />} />
           <Route path="/responsive" element={<ResponsiveValidation />} />
           <Route path="/edge" element={<EdgeCaseTesting />} />
@@ -48,8 +45,11 @@ function AppLayout() {
             element={<AdditionalProductsPage />}
           />
         </Routes>
-      </div>
-    </>
+      </main>
+
+      <Footer />
+      <InstructionForm />
+    </div>
   );
 }
 

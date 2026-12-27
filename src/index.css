@@ -5,14 +5,15 @@
 
 @layer base {
   :root {
-    --bg-canvas: #0b0f19;
-    --bg-surface: #111827;
-    --bg-elevated: #172033;
-    --border-subtle: rgba(148, 163, 184, 0.14);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --accent-primary: #6366f1;
-    --accent-secondary: #22d3ee;
+    --bg-canvas: #0d0a0b;
+    --bg-surface: #161113;
+    --bg-elevated: #1f171a;
+    --border-subtle: rgba(248, 113, 113, 0.14);
+    --text-primary: #f8f5f5;
+    --text-secondary: #a89ea0;
+    --accent-primary: #f87171; /* Tailwind red-400 */
+    --accent-secondary: #fb7185; /* Tailwind rose-400 */
+    --accent-warm: #fca5a5; /* Tailwind red-300 */
   }
 
   html {
@@ -40,7 +41,7 @@
 }
 
 .surface-card {
-  background-color: rgba(17, 24, 39, 0.85);
+  background-color: rgba(22, 17, 19, 0.85);
   border: 1px solid var(--border-subtle);
   backdrop-filter: blur(12px);
 }
@@ -48,8 +49,8 @@
 .app-canvas {
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 90% 20%, rgba(34, 211, 238, 0.08), transparent 55%);
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(248, 113, 113, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 20%, rgba(251, 113, 133, 0.08), transparent 55%);
 }
 
 .btn.capitalize {
