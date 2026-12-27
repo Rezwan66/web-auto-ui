@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Configure base URL (for development/production)
 const API = axios.create({
-  baseURL: 'http://localhost:8000', // Replace with your backend URL in production
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000',
 });
 
 // LLM Call API Functions
