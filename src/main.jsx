@@ -13,21 +13,21 @@ createRoot(document.getElementById('root')).render(
         reverseOrder={false}
         toastOptions={{
           style: {
-            background: '#111827',
-            color: '#f1f5f9',
-            border: '1px solid rgba(148, 163, 184, 0.2)',
+            background: '#161113',
+            color: '#f8f5f5',
+            border: '1px solid rgba(248, 113, 113, 0.25)',
             fontSize: '0.875rem',
           },
           success: {
             iconTheme: {
-              primary: '#22d3ee',
-              secondary: '#0b0f19',
+              primary: '#f87171',
+              secondary: '#0d0a0b',
             },
           },
           error: {
             iconTheme: {
-              primary: '#f43f5e',
-              secondary: '#0b0f19',
+              primary: '#fb7185',
+              secondary: '#0d0a0b',
             },
           },
         }}
