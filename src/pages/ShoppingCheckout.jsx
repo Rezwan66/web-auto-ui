@@ -4,43 +4,14 @@ import Swal from 'sweetalert2';
 import { useBearStore } from '../hooks/Zustand';
 import { Link } from 'react-router-dom';
 
-// const products = [
-//   {
-//     id: 1,
-//     name: 'Throwback Hip Bag',
-//     href: '#',
-//     color: 'Salmon',
-//     price: '$90.00',
-//     quantity: 1,
-//     imageSrc:
-//       'https://tailwindcss.com/plus-assets/img/ecommerce-images/shopping-cart-page-04-product-01.jpg',
-//     imageAlt:
-//       'Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt.',
-//   },
-//   {
-//     id: 2,
-//     name: 'Medium Stuff Satchel',
-//     href: '#',
-//     color: 'Blue',
-//     price: '$32.00',
-//     quantity: 5,
-//     imageSrc:
-//       'https://tailwindcss.com/plus-assets/img/ecommerce-images/shopping-cart-page-04-product-02.jpg',
-//     imageAlt:
-//       'Front of satchel with blue canvas body, black straps and handle, drawstring top, and front zipper pouch.',
-//   },
-// ];
-
 export default function ShoppingCheckout() {
   const [coupon, setCoupon] = useState('');
   const [discount, setDiscount] = useState(0);
 
-  // Get products and actions from Zustand
   const products = useBearStore(state => state.products);
   const removeProduct = useBearStore(state => state.removeProduct);
   const clearProducts = useBearStore(state => state.clearProducts);
 
-  // Group products by id and count quantity
   const groupedProducts = Object.values(
     products.reduce((acc, product) => {
       if (acc[product.id]) {
@@ -52,7 +23,6 @@ export default function ShoppingCheckout() {
     }, {})
   );
 
-  // Calculate subtotal from products array
   const subtotal = groupedProducts?.reduce(
     (sum, product) =>
       sum + parseFloat(product.price.replace('$', '')) * product.quantity,
@@ -61,23 +31,32 @@ export default function ShoppingCheckout() {
 
   const shipping = products.length ? 5.99 : 0.0;
   const tax = products.length ? 8.54 : 0.0;
-  const total = subtotal + shipping + tax - discount;
+  const total = Math.max(0, subtotal + shipping + tax - discount);
 
   const applyCoupon = () => {
-    if (coupon.toUpperCase() === 'SAVE10') {
+    if (coupon.trim().toUpperCase() === 'SAVE10') {
       setDiscount(10);
+      toast.success('Coupon SAVE10 applied! (-$10.00)');
     } else {
       setDiscount(0);
-      toast.error('Invalid coupon code');
+      toast.error('Invalid coupon code. Try SAVE10.');
     }
   };
 
   const handleCheckout = () => {
+    if (products.length === 0) {
+      toast.error('Your cart is empty.');
+      return;
+    }
+
     Swal.fire({
       icon: 'success',
       title: 'Checkout Complete!',
       text: 'Thank you for your purchase.',
       confirmButtonText: 'OK',
+      background: '#161113',
+      color: '#f8f5f5',
+      confirmButtonColor: '#f87171',
     }).then(() => {
       clearProducts();
       setCoupon('');
@@ -86,160 +65,166 @@ export default function ShoppingCheckout() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold mb-8 text-slate-200">Checkout</h1>
+    <section className="py-6 sm:py-10">
+      <div className="mb-8 space-y-2">
+        <span className="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-400/10 px-3 py-1 text-xs font-medium text-red-300">
+          Checkout Flow
+        </span>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Checkout
+        </h1>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column - Product List */}
-        <div className="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-lg font-medium text-gray-900 mb-6">Your Items</h2>
-
-          {products.length === 0 ? (
-            <div className="text-gray-500 text-center py-8">
-              No products in cart.
-            </div>
-          ) : (
-            <>
-              <ul className="divide-y divide-gray-200">
-                {groupedProducts.map(product => (
-                  <li key={product.id} className="py-6 flex">
-                    <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                      <img
-                        src={product.imageSrc}
-                        alt={product.imageAlt}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-
-                    <div className="ml-4 flex flex-1 flex-col">
-                      <div>
-                        <div className="flex justify-between text-base font-medium text-gray-900">
-                          <h3>
-                            <a href={product.href}>{product.name}</a>
-                          </h3>
-                          <p className="ml-4">{product.price}</p>
-                        </div>
-                        <p className="mt-1 text-sm text-gray-500">
-                          {product.color}
-                        </p>
-                      </div>
-                      <div className="flex flex-1 items-end justify-between text-sm">
-                        <p className="text-gray-500">Qty {product.quantity}</p>
-                        <button
-                          type="button"
-                          className="font-medium text-red-600 hover:text-red-500 cursor-pointer"
-                          onClick={() => removeProduct(product.id)}
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+        <div className="lg:col-span-2 surface-card rounded-2xl p-6">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-lg font-semibold text-stone-100">Your Items</h2>
+            {products.length > 0 && (
               <button
                 type="button"
-                className="mt-4 px-4 py-2 bg-red-100 text-red-700 rounded hover:bg-red-200"
+                className="text-xs font-semibold text-red-400 hover:text-red-300 transition-colors cursor-pointer"
                 onClick={clearProducts}
               >
                 Clear All
               </button>
-            </>
+            )}
+          </div>
+
+          {products.length === 0 ? (
+            <div className="text-center py-14 space-y-4">
+              <p className="text-stone-400 text-sm">No products in cart yet.</p>
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center rounded-xl bg-red-400 hover:bg-red-300 px-5 py-2.5 text-sm font-semibold text-stone-950 transition-colors"
+              >
+                Browse Products
+              </Link>
+            </div>
+          ) : (
+            <ul className="divide-y divide-red-400/10">
+              {groupedProducts.map(product => (
+                <li key={product.id} className="py-5 flex gap-4">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-red-400/15 bg-stone-900">
+                    <img
+                      src={product.imageSrc}
+                      alt={product.imageAlt}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between">
+                    <div>
+                      <div className="flex justify-between gap-2 text-base font-medium text-stone-100">
+                        <h3>{product.name}</h3>
+                        <p className="text-red-300 shrink-0">{product.price}</p>
+                      </div>
+                      {product.color && (
+                        <p className="mt-1 text-xs text-stone-400">
+                          {product.color}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between text-sm pt-2">
+                      <p className="text-stone-400">Qty {product.quantity}</p>
+                      <button
+                        type="button"
+                        className="font-medium text-red-400 hover:text-red-300 cursor-pointer transition-colors"
+                        onClick={() => removeProduct(product.id)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
 
         {/* Right Column - Order Summary */}
-        <div className="bg-white rounded-lg shadow-md p-6 h-fit">
-          <h2 className="text-lg font-medium text-gray-900 mb-6">
+        <div className="surface-card rounded-2xl p-6 h-fit space-y-6">
+          <h2 className="text-lg font-semibold text-stone-100">
             Order Summary
           </h2>
 
-          <div className="space-y-4">
+          <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
-              <dt className="text-gray-600">Subtotal</dt>
-              <dd className="font-medium text-gray-900">
+              <dt className="text-stone-400">Subtotal</dt>
+              <dd className="font-medium text-stone-100">
                 ${subtotal.toFixed(2)}
               </dd>
             </div>
-
             <div className="flex justify-between">
-              <dt className="text-gray-600">Shipping</dt>
-              <dd className="font-medium text-gray-900">
+              <dt className="text-stone-400">Shipping</dt>
+              <dd className="font-medium text-stone-100">
                 ${shipping.toFixed(2)}
               </dd>
             </div>
-
             <div className="flex justify-between">
-              <dt className="text-gray-600">Tax</dt>
-              <dd className="font-medium text-gray-900">${tax.toFixed(2)}</dd>
+              <dt className="text-stone-400">Tax</dt>
+              <dd className="font-medium text-stone-100">${tax.toFixed(2)}</dd>
             </div>
-
             {discount > 0 && (
-              <div className="mt-3 flex justify-between text-green-600">
+              <div className="flex justify-between text-emerald-400">
                 <dt>Discount</dt>
                 <dd>- ${discount.toFixed(2)}</dd>
               </div>
             )}
-
-            <div className="flex justify-between border-t border-gray-200 pt-4">
-              <dt className="text-base font-medium">Total</dt>
-              <dd className="text-base font-medium text-gray-900">
-                ${total.toFixed(2)}
-              </dd>
+            <div className="flex justify-between border-t border-red-400/15 pt-4 text-base font-semibold">
+              <dt className="text-stone-100">Total</dt>
+              <dd className="text-red-300">${total.toFixed(2)}</dd>
             </div>
-          </div>
+          </dl>
 
-          <div className="mt-8 border-t border-gray-200 pt-6">
-            <h3 className="text-sm font-medium text-gray-900 mb-3">
+          {/* Promo Code */}
+          <div className="border-t border-red-400/15 pt-5">
+            <label
+              htmlFor="enterCouponText"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2"
+            >
               Promo Code
-            </h3>
-            <div className="flex space-x-2">
+            </label>
+            <div className="flex gap-2">
               <input
+                id="enterCouponText"
                 type="text"
                 name="enterCouponText"
                 value={coupon}
                 onChange={e => setCoupon(e.target.value)}
-                placeholder="Enter coupon code"
-                className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                placeholder="Try SAVE10"
+                className="block w-full rounded-xl border border-red-400/20 bg-[#0d0a0b] px-3 py-2 text-sm text-stone-100 placeholder-stone-500 focus:border-red-400 focus:outline-none focus:ring-1 focus:ring-red-400"
               />
               <button
+                type="button"
                 onClick={applyCoupon}
                 id="applyCoupon"
-                className="rounded-md bg-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer"
+                className="rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-2 text-sm font-semibold text-red-300 hover:bg-red-400/20 cursor-pointer transition-colors shrink-0"
               >
                 Apply
               </button>
             </div>
-            {discount > 0 && (
-              <div className="mt-3 flex justify-between text-green-600">
-                <dt>Discount Applied</dt>
-                <dd>${discount.toFixed(2)}</dd>
-              </div>
-            )}
           </div>
 
-          <div className="mt-8">
-            <button
-              id="checkoutAndPay"
-              className="w-full rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer"
-              onClick={handleCheckout}
-            >
-              Proceed to Checkout
-            </button>
-          </div>
+          <button
+            type="button"
+            id="checkoutAndPay"
+            className="w-full rounded-xl bg-red-400 hover:bg-red-300 px-6 py-3 text-sm font-semibold text-stone-950 shadow-lg shadow-red-400/15 cursor-pointer transition-colors"
+            onClick={handleCheckout}
+          >
+            Proceed to Checkout
+          </button>
 
-          <div className="mt-6 text-center text-sm">
+          <div className="text-center text-sm">
             <Link
-              // href="#"
               to="/products"
-              className="font-medium text-indigo-600 hover:text-indigo-500"
+              className="font-medium text-red-400 hover:text-red-300 transition-colors"
             >
-              Continue Shopping
-              <span aria-hidden="true"> &rarr;</span>
+              Continue Shopping &rarr;
             </Link>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

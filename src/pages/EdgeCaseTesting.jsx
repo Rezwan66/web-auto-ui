@@ -1,20 +1,40 @@
-import { useBearStore } from '../hooks/Zustand';
+import { Link } from 'react-router-dom';
 
 const EdgeCaseTesting = () => {
-  const increasePopulation = useBearStore(state => state.increasePopulation);
-  const removeAllBears = useBearStore(state => state.removeAllBears);
   return (
-    <>
-      <div className="text-white">
-        <h2> HELLO I Am EdgeCaseTesting </h2>
-        <button className="btn btn-accent" onClick={increasePopulation}>
-          One Up
-        </button>
-        <button className="btn btn-accent ml-2" onClick={removeAllBears}>
-          Clear
-        </button>
+    <section className="py-16 sm:py-24 flex justify-center">
+      <div className="surface-card rounded-2xl p-8 sm:p-12 max-w-xl w-full text-center space-y-5">
+        <span className="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-400/10 px-3.5 py-1 text-xs font-medium text-red-300">
+          Coming Soon &middot; Future Work
+        </span>
+
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Edge Case Testing
+        </h1>
+
+        <p className="text-sm sm:text-base text-stone-400 leading-relaxed">
+          Planned testbed for stress-testing metadata-injected prompts against
+          dynamic DOM updates, duplicate labels, nested Shadow DOM elements, and
+          asynchronous loading states.
+        </p>
+
+        <div className="pt-2 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/form"
+            className="rounded-xl bg-red-400 hover:bg-red-300 px-5 py-2.5 text-sm font-semibold text-stone-950 transition-colors"
+          >
+            Try Form Filling
+          </Link>
+          <Link
+            to="/products"
+            className="rounded-xl border border-red-400/30 bg-[#0d0a0b] hover:bg-[#1f171a] px-5 py-2.5 text-sm font-semibold text-stone-200 transition-colors"
+          >
+            Explore Products
+          </Link>
+        </div>
       </div>
-    </>
+    </section>
   );
 };
+
 export default EdgeCaseTesting;
