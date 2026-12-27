@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import DoesNotExist from './DoesNotExist'; // Deliberate broken import to test CI failure
 import toast from 'react-hot-toast';
 import { useBearStore } from '../hooks/Zustand';
 import OurProductsCard from '../components/OurProductsCard';
